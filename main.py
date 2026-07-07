@@ -93,14 +93,51 @@ def play_turn(current_player):
     attack(opponent['board'], column_choice, dice_value)
     return updated_board
 
-while not is_board_full(players[0]['board']) and not is_board_full(players[1]['board']):
-    print(f'Tabuleiro do Player {players[0]['player']}')
-    print_board(players[0]['board'])
-    print(f'Tabuleiro do Player {players[1]['player']}')
-    print_board(players[1]['board'])
-    play_turn(current_player)
-    current_player = players[1] if current_player['player'] == 1 else players[0]
-
 # Se o dado for igual ao do anterior, multiplica o valor do dado pelo total de dados iguais na coluna
-# Se o dado for diferente, adiciona o valor do dado à coluna
-# Se o dado for diferente, adiciona o valor do dado à coluna
+def score_calculator(player):
+    score = 0
+    for column_index in range(3):
+        column = []
+        for row in player['board']:
+            column.append(row[column_index])
+        for value in set(column):
+            score += value * column.count(value) ** 2
+    return score
+
+if __name__ == '__main__':
+
+    players = [{'player': 1, 'board': create_board()}, {'player': 2, 'board': create_board()}]
+    current_player = players[0]
+
+    while not is_board_full(players[0]['board']) and not is_board_full(players[1]['board']):
+        print(f'Tabuleiro do Player {players[0]['player']}')
+        print_board(players[0]['board'])
+        print(f'Tabuleiro do Player {players[1]['player']}')
+        print_board(players[1]['board'])
+        play_turn(current_player)
+        current_player = players[1] if current_player['player'] == 1 else players[0]
+    else:    
+        print(f'Tabuleiro do Player {players[0]['player']}')
+        print_board(players[0]['board'])
+        print(f'Tabuleiro do Player {players[1]['player']}')
+        print_board(players[1]['board'])
+                
+    score_p1 = score_calculator(players[0])
+    score_p2 = score_calculator(players[1])
+
+    if score_p1 > score_p2:
+        print(f'O vencedor foi o Jogador {players[0]['player']}')
+    elif score_p1 == score_p2:
+        print('Empate')
+    else:
+        print(f'O vencedor foi o Jogador {players[1]['player']}')
+
+    print(f'A pontuação final do Jogador 1 é: {score_p1}')
+    print(f'A pontuação final do Jogador 2 é: {score_p2}')
+
+            
+
+
+
+
+
