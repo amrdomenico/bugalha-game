@@ -60,36 +60,33 @@ def is_column_full(board, column):
 # linha 2 [  0,     0,      0  ] -> 'board[2][1] == 0' (vazia) coloca o valor do dado nessa posição
 
 def fill_board_spot(board, column, value):
-    if board[0][column] == 0:
-        board[0][column] = value
-    elif board[1][column] == 0:
-        board[1][column] = value
-    elif board[2][column] == 0:
-        board[2][column] = value
-    return board
+    for row in board:
+        if row[column] == 0:
+            row[column] = value
+            break
 
-def is_board_full(current_board):
-    for row in current_board:
+def is_board_full(board):
+    for row in board:
         for cell in row:
             if cell == 0:
                 return False
     return True
 
 # Se valor do dado do player atual == valor de alguma linha da coluna do oponente, destrói o valor no board oponente
-def attack(opponent_board, column, value):
-    for row_index, row in enumerate(opponent_board):
-        if value == opponent_board[row_index][column]:
-            opponent_board[row_index][column] = 0
+def attack(board, column, value):
+    for row in board:
+        if value == row[column]:
+            row[column] = 0
 
 # Escrever a função pra rodar os turnos
-def play_turn(current_player):
-    dice_value = roll_dice()
+def play_turn(player):
+    dice_value = roll_dice()    
     print(f'O valor do dado é: {dice_value}')
-    column_choice = choose_column(current_player)    
-    while is_column_full(current_player['board'], column_choice):
-        column_choice = choose_column(current_player) 
-    updated_board = fill_board_spot(current_player['board'], column_choice, dice_value)
-    opponent = players[1] if current_player['player'] == 1 else players[0]
+    column_choice = choose_column(player)    
+    while is_column_full(player['board'], column_choice):
+        column_choice = choose_column(player) 
+    updated_board = fill_board_spot(player['board'], column_choice, dice_value)
+    opponent = players[1] if player['player'] == 1 else players[0]
     attack(opponent['board'], column_choice, dice_value)
     return updated_board
 
