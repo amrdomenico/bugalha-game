@@ -25,9 +25,6 @@ def print_board(board):
     for row in board:
         print(row)
 
-players = [{'player': 1, 'board': create_board()}, {'player': 2, 'board': create_board()}]
-current_player = players[0]
-
 # Cria um dado (gera aleatoriamente um número entre 1 e 6)
 def roll_dice():
     return random.randint(1, 6)
@@ -37,7 +34,10 @@ def choose_column(player):
     while True:       
         try:
             column = int(input(f"Player {player['player']} escolha uma coluna de 1-3: "))
-            break
+            if not 1<= column <= 3:
+                print('Escolha apenas números da coluna (1 a 3)')
+            else:
+                break
         except ValueError:
             print('Escolha apenas números da coluna (1 a 3)')
             continue
